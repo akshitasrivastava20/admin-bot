@@ -1,0 +1,327 @@
+{
+  "info": {
+    "name": "Cloudflare AI Chatbot API",
+    "description": "Test collection for Cloudflare AI Chatbot with conversation history support",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Configuration Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Check chatbot API configuration and usage instructions"
+      },
+      "response": []
+    },
+    {
+      "name": "Simple Chatbot Message",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Hello, how can you help me?\",\n  \"user_id\": \"user123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Basic chatbot interaction without conversation history"
+      },
+      "response": []
+    },
+    {
+      "name": "AI Technology Question",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"What is artificial intelligence and how does it work?\",\n  \"user_id\": \"tech_user\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Technical AI question"
+      },
+      "response": []
+    },
+    {
+      "name": "Conversation with History",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Can you explain more about machine learning?\",\n  \"user_id\": \"user123\",\n  \"conversation_history\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"What is AI?\",\n      \"timestamp\": \"2026-03-01T16:25:00.000Z\"\n    },\n    {\n      \"role\": \"assistant\",\n      \"content\": \"AI stands for Artificial Intelligence. It's the simulation of human intelligence in machines...\",\n      \"timestamp\": \"2026-03-01T16:25:01.000Z\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Chatbot interaction with conversation history for context"
+      },
+      "response": []
+    },
+    {
+      "name": "Machine Learning Query",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Explain supervised vs unsupervised learning with examples\",\n  \"user_id\": \"ml_student\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Complex machine learning question"
+      },
+      "response": []
+    },
+    {
+      "name": "Neural Networks Discussion",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"How do neural networks and deep learning work together?\",\n  \"user_id\": \"deep_learner\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Neural networks and deep learning question"
+      },
+      "response": []
+    },
+    {
+      "name": "Multi-turn Conversation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"That's interesting! Can you give me a practical example?\",\n  \"user_id\": \"curious_user\",\n  \"conversation_history\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"What is machine learning?\",\n      \"timestamp\": \"2026-03-01T16:20:00.000Z\"\n    },\n    {\n      \"role\": \"assistant\",\n      \"content\": \"Machine learning is a subset of AI that enables computers to learn and improve from experience...\",\n      \"timestamp\": \"2026-03-01T16:20:01.000Z\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"How is it different from traditional programming?\",\n      \"timestamp\": \"2026-03-01T16:20:30.000Z\"\n    },\n    {\n      \"role\": \"assistant\",\n      \"content\": \"Traditional programming requires explicit instructions, while ML learns patterns from data...\",\n      \"timestamp\": \"2026-03-01T16:20:31.000Z\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Multi-turn conversation with extensive history"
+      },
+      "response": []
+    },
+    {
+      "name": "Data Science Question", 
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"What tools and technologies are commonly used in data science?\",\n  \"user_id\": \"data_scientist\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Data science focused question"
+      },
+      "response": []
+    },
+    {
+      "name": "Follow-up Question",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Can you elaborate on that?\",\n  \"user_id\": \"user123\",\n  \"conversation_history\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"What are the main types of AI?\",\n      \"timestamp\": \"2026-03-01T16:15:00.000Z\"\n    },\n    {\n      \"role\": \"assistant\",\n      \"content\": \"The main types of AI are Narrow AI, General AI, and Superintelligence...\",\n      \"timestamp\": \"2026-03-01T16:15:01.000Z\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Follow-up question that relies on conversation context"
+      },
+      "response": []
+    },
+    {
+      "name": "Backwards Compatibility (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/?q=What is artificial intelligence?",
+          "host": ["{{base_url}}"],
+          "path": [""],
+          "query": [
+            {
+              "key": "q",
+              "value": "What is artificial intelligence?"
+            }
+          ]
+        },
+        "description": "Test backwards compatibility with GET requests"
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Set timestamp for tracking",
+          "pm.globals.set('request_timestamp', new Date().toISOString());"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Common tests for all requests",
+          "pm.test('Response time is acceptable', function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(15000);",
+          "});",
+          "",
+          "pm.test('Content-Type is JSON', function () {",
+          "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+          "});",
+          "",
+          "pm.test('CORS headers are present', function () {",
+          "    pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.eql('*');",
+          "});",
+          "",
+          "// Test for successful POST responses (chatbot)",
+          "if (pm.response.code === 200 && pm.request.method === 'POST') {",
+          "    const response = pm.response.json();",
+          "    ",
+          "    pm.test('Chatbot response has required fields', function () {",
+          "        pm.expect(response).to.have.property('user_id');",
+          "        pm.expect(response).to.have.property('message');",
+          "        pm.expect(response).to.have.property('response');",
+          "        pm.expect(response).to.have.property('conversation_history');",
+          "        pm.expect(response).to.have.property('configuration');",
+          "    });",
+          "    ",
+          "    pm.test('Configuration is correct', function () {",
+          "        const config = response.configuration;",
+          "        pm.expect(config.ai_gateway).to.eql('watari');",
+          "        pm.expect(config.data_source).to.eql('singularity');",
+          "        pm.expect(config.ai_search_instance).to.eql('demo-1');",
+          "        pm.expect(config.embedding_model).to.eql('@cf/baai/bge-m3');",
+          "    });",
+          "    ",
+          "    pm.test('Conversation history structure is valid', function () {",
+          "        const history = response.conversation_history;",
+          "        pm.expect(history).to.be.an('array');",
+          "        pm.expect(history.length).to.be.at.least(2); // At least user + assistant",
+          "        ",
+          "        const lastUserMsg = history.find(msg => msg.role === 'user');",
+          "        const lastAssistantMsg = history.find(msg => msg.role === 'assistant');",
+          "        ",
+          "        pm.expect(lastUserMsg).to.have.property('content');",
+          "        pm.expect(lastAssistantMsg).to.have.property('content');",
+          "        pm.expect(lastUserMsg).to.have.property('timestamp');",
+          "        pm.expect(lastAssistantMsg).to.have.property('timestamp');",
+          "    });",
+          "    ",
+          "    pm.test('Bot response is meaningful', function () {",
+          "        pm.expect(response.response).to.be.a('string');",
+          "        pm.expect(response.response.length).to.be.above(10);",
+          "    });",
+          "}",
+          "",
+          "// Test for successful GET responses (backwards compatibility)",
+          "if (pm.response.code === 200 && pm.request.method === 'GET') {",
+          "    const response = pm.response.json();",
+          "    ",
+          "    pm.test('GET response has required fields', function () {",
+          "        pm.expect(response).to.have.property('query');",
+          "        pm.expect(response).to.have.property('search_results');",
+          "        pm.expect(response).to.have.property('generated_response');",
+          "    });",
+          "}",
+          "",
+          "// Test for error responses",
+          "if (pm.response.code === 400) {",
+          "    const response = pm.response.json();",
+          "    ",
+          "    pm.test('Error response has required fields', function () {",
+          "        pm.expect(response).to.have.property('error');",
+          "        pm.expect(response).to.have.property('usage');",
+          "    });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://admin-bot-api.devxoshakya.workers.dev",
+      "type": "string"
+    }
+  ]
+}

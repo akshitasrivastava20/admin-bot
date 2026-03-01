@@ -1,42 +1,42 @@
 /**
- * For more details on how to configure Wrangler, refer to:
- * https://developers.cloudflare.com/workers/wrangler/configuration/
+ * Wrangler configuration for Cloudflare AI Search integration
+ * For more details: https://developers.cloudflare.com/workers/wrangler/configuration/
  */
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "admin-bot",
-	"compatibility_date": "2026-03-01",
-	"assets": {
-		// The path to the directory containing the `index.html` file to be served at `/`
-		"directory": "./public"
-	},
-	"observability": {
-		"enabled": true
-	},
-	"compatibility_flags": [
-		"nodejs_compat"
-	]
-	/**
-	 * Smart Placement
-	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
-	 */
-	// "placement": {  "mode": "smart" }
-	/**
-	 * Bindings
-	 * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
-	 * databases, object storage, AI inference, real-time communication and more.
-	 * https://developers.cloudflare.com/workers/runtime-apis/bindings/
-	 */
-	/**
-	 * Environment Variables
-	 * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
-	 * Note: Use secrets to store sensitive data.
-	 * https://developers.cloudflare.com/workers/configuration/secrets/
-	 */
-	// "vars": {  "MY_VARIABLE": "production_value" }
-	/**
-	 * Service Bindings (communicate between multiple Workers)
-	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
-	 */
-	// "services": [  {   "binding": "MY_SERVICE",   "service": "my-service"  } ]
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "admin-bot-api", 
+  "main": "index.ts",
+  "compatibility_date": "2024-05-02",
+  
+  /**
+   * General AI binding for running models like Llama, BGE, etc.
+   */
+  "ai": {
+    "binding": "AI"
+  },
+  
+  /**
+   * Enable observability for monitoring and debugging
+   */
+  "observability": {
+    "enabled": true
+  },
+  
+  /**
+   * Environment variables for your AI Search configuration:
+   * - AI Gateway: watari
+   * - Data source: singularity  
+   * - Embedding model: @cf/baai/bge-m3
+   * - Generation model: @cf/meta/llama-3.1-8b-instruct (fallback from google-ai-studio/gemini-2.5-flash)
+   * - Reranking model: @cf/baai/bge-reranker-base
+   * - AI Search instance: demo-1
+   */
+  "vars": {
+    "AI_GATEWAY_NAME": "watari",
+    "DATA_SOURCE_NAME": "singularity",
+    "AI_SEARCH_INSTANCE": "demo-1",
+    "EMBEDDING_MODEL": "@cf/baai/bge-m3",
+    "GENERATION_MODEL": "@cf/meta/llama-3.1-8b-instruct", 
+    "RERANKING_MODEL": "@cf/baai/bge-reranker-base"
+  }
 }

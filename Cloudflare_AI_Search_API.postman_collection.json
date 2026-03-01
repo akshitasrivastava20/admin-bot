@@ -1,0 +1,293 @@
+{
+  "info": {
+    "name": "Cloudflare AI Search API",
+    "description": "Test collection for Cloudflare AI Search functionality with watari gateway and singularity data source",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Check API configuration and availability"
+      },
+      "response": []
+    },
+    {
+      "name": "Simple Hello Query",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/?q=hello",
+          "host": ["{{base_url}}"],
+          "path": [""],
+          "query": [
+            {
+              "key": "q",
+              "value": "hello"
+            }
+          ]
+        },
+        "description": "Test basic search functionality"
+      },
+      "response": []
+    },
+    {
+      "name": "AI Technology Query",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/?q=What is artificial intelligence?",
+          "host": ["{{base_url}}"],
+          "path": [""],
+          "query": [
+            {
+              "key": "q",
+              "value": "What is artificial intelligence?"
+            }
+          ]
+        },
+        "description": "Test AI-related query processing"
+      },
+      "response": []
+    },
+    {
+      "name": "Machine Learning Query",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/?q=machine learning algorithms",
+          "host": ["{{base_url}}"],
+          "path": [""],
+          "query": [
+            {
+              "key": "q",
+              "value": "machine learning algorithms"
+            }
+          ]
+        },
+        "description": "Test machine learning specific queries"
+      },
+      "response": []
+    },
+    {
+      "name": "Complex Technical Query",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/?q=Explain the differences between supervised and unsupervised learning with examples",
+          "host": ["{{base_url}}"],
+          "path": [""],
+          "query": [
+            {
+              "key": "q",
+              "value": "Explain the differences between supervised and unsupervised learning with examples"
+            }
+          ]
+        },
+        "description": "Test complex, detailed technical queries"
+      },
+      "response": []
+    },
+    {
+      "name": "Data Science Query",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/?query=data science and analytics",
+          "host": ["{{base_url}}"],
+          "path": [""],
+          "query": [
+            {
+              "key": "query",
+              "value": "data science and analytics"
+            }
+          ]
+        },
+        "description": "Test using 'query' parameter instead of 'q'"
+      },
+      "response": []
+    },
+    {
+      "name": "Neural Networks Query",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/?q=neural networks and deep learning",
+          "host": ["{{base_url}}"],
+          "path": [""],
+          "query": [
+            {
+              "key": "q",
+              "value": "neural networks and deep learning"
+            }
+          ]
+        },
+        "description": "Test neural network related queries"
+      },
+      "response": []
+    },
+    {
+      "name": "Special Characters Query",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/?q=What's the difference between AI & ML?",
+          "host": ["{{base_url}}"],
+          "path": [""],
+          "query": [
+            {
+              "key": "q",
+              "value": "What's the difference between AI & ML?"
+            }
+          ]
+        },
+        "description": "Test handling of special characters and punctuation"
+      },
+      "response": []
+    },
+    {
+      "name": "Empty Query Test",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/?q=",
+          "host": ["{{base_url}}"],
+          "path": [""],
+          "query": [
+            {
+              "key": "q",
+              "value": ""
+            }
+          ]
+        },
+        "description": "Test error handling for empty queries"
+      },
+      "response": []
+    },
+    {
+      "name": "Short Query",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/?q=AI",
+          "host": ["{{base_url}}"],
+          "path": [""],
+          "query": [
+            {
+              "key": "q",
+              "value": "AI"
+            }
+          ]
+        },
+        "description": "Test very short queries"
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Set timestamp for tracking",
+          "pm.globals.set('request_timestamp', new Date().toISOString());"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Common tests for all requests",
+          "pm.test('Response time is acceptable', function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(15000);",
+          "});",
+          "",
+          "pm.test('Content-Type is JSON', function () {",
+          "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+          "});",
+          "",
+          "pm.test('CORS headers are present', function () {",
+          "    pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.eql('*');",
+          "});",
+          "",
+          "// Test for successful responses",
+          "if (pm.response.code === 200) {",
+          "    const response = pm.response.json();",
+          "    ",
+          "    pm.test('Response has required fields', function () {",
+          "        pm.expect(response).to.have.property('query');",
+          "        pm.expect(response).to.have.property('search_results');",
+          "        pm.expect(response).to.have.property('generated_response');",
+          "        pm.expect(response).to.have.property('configuration');",
+          "        pm.expect(response).to.have.property('timestamp');",
+          "    });",
+          "    ",
+          "    pm.test('Configuration is correct', function () {",
+          "        const config = response.configuration;",
+          "        pm.expect(config.ai_gateway).to.eql('watari');",
+          "        pm.expect(config.data_source).to.eql('singularity');",
+          "        pm.expect(config.ai_search_instance).to.eql('demo-1');",
+          "        pm.expect(config.embedding_model).to.eql('@cf/baai/bge-m3');",
+          "    });",
+          "    ",
+          "    pm.test('Search results structure is valid', function () {",
+          "        const searchResults = response.search_results;",
+          "        pm.expect(searchResults).to.have.property('results');",
+          "        pm.expect(searchResults.results).to.be.an('array');",
+          "        ",
+          "        if (searchResults.results.length > 0) {",
+          "            const firstResult = searchResults.results[0];",
+          "            pm.expect(firstResult).to.have.property('text');",
+          "            pm.expect(firstResult).to.have.property('score');",
+          "            pm.expect(firstResult).to.have.property('metadata');",
+          "        }",
+          "    });",
+          "    ",
+          "    pm.test('Generated response is valid', function () {",
+          "        const genResponse = response.generated_response;",
+          "        pm.expect(genResponse).to.have.property('response');",
+          "        pm.expect(genResponse.response).to.be.a('string');",
+          "        pm.expect(genResponse.response.length).to.be.above(0);",
+          "    });",
+          "}",
+          "",
+          "// Test for error responses",
+          "if (pm.response.code === 400) {",
+          "    const response = pm.response.json();",
+          "    ",
+          "    pm.test('Error response has required fields', function () {",
+          "        pm.expect(response).to.have.property('error');",
+          "        pm.expect(response).to.have.property('usage');",
+          "    });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://admin-bot-api.devxoshakya.workers.dev",
+      "type": "string"
+    }
+  ]
+}
